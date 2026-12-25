@@ -1,0 +1,60 @@
+/* Ebrahim Salama — portfolio */
+:root{
+  --page:#fdfcfb;
+  --ink:#4d3533;
+  --muted:rgba(77,53,51,.7);
+  --rule:rgba(77,53,51,.14);
+  --imgbg:#f6f2ef;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--page)}
+body{
+  margin:0;background:var(--page);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  font-size:14px;line-height:24px;letter-spacing:-.01em;font-weight:400;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:44px 36px 80px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",Times,serif;font-weight:400;color:var(--ink)}
+h1{font-size:36px;line-height:1.1;letter-spacing:-.025em;margin:0}
+.fact{margin:8px 0 0;color:var(--muted);font-size:14px}
+.intro{margin:20px 0 0;max-width:611px}
+section.group{margin-top:46px;scroll-margin-top:24px}
+h2{font-size:21px;line-height:1.1;letter-spacing:-.025em;margin:0 0 12px}
+.lede{margin:0 0 20px;max-width:611px}
+.set{margin:0 0 24px}
+.set:last-child{margin-bottom:0}
+.gallery{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.gallery.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+figure{margin:0}
+figure a{display:block;line-height:0;border-radius:8px}
+figure img{
+  display:block;width:100%;height:auto;border-radius:8px;background:var(--imgbg);
+  transition:opacity .15s ease;
+}
+figure a:hover img{opacity:.88}
+figcaption{font-size:12px;line-height:20px;color:var(--muted);letter-spacing:-.01em;margin-top:7px}
+.group-caption{margin:20px 0 0;font-size:12px;line-height:20px;color:var(--muted);max-width:611px}
+.facts{display:grid;grid-template-columns:132px minmax(0,1fr);gap:6px 22px;margin:0;max-width:611px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0}
+a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:2px}
+a:hover{text-decoration-color:currentColor}
+.closing{margin:52px 0 0;padding-top:22px;border-top:1px solid var(--rule);max-width:611px;color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[dir="rtl"]{unicode-bidi:isolate}
+@media (max-width:760px){
+  .wrap{padding:28px 20px 56px}
+  h1{font-size:30px}
+  section.group{margin-top:36px}
+  .gallery,.gallery.cols-3{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:minmax(0,1fr);gap:0 0}
+  .facts dt{margin-top:10px;font-size:12px;line-height:18px}
+  .facts dd{margin-bottom:4px}
+}
+@media print{
+  body{background:#fff}
+  .wrap{max-width:none;padding:0}
+  figure a:hover img{opacity:1}
+  section.group{break-inside:avoid}
+}
